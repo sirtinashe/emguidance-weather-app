@@ -1,0 +1,17 @@
+<div class="hourly-card">
+  <div class="card-header">
+    <h3 class="card-title">Today's Forecast</h3>
+    <a class="see-all">See All</a>
+  </div>
+  
+  <div class="hourly-list">
+    <div 
+      class="hour-item" 
+      *ngFor="let hour of forecasts; let i = index"
+      [class.active]="i === 0">
+      <div class="hour-time">{{ hour.time }}</div>
+      <div class="hour-icon">{{ getWeatherIcon(hour.weatherCode) }}</div>
+      <div class="hour-temp">{{ hour.temperature }}°</div>
+    </div>
+  </div>
+</div>

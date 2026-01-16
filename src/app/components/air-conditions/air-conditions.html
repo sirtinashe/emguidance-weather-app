@@ -1,0 +1,40 @@
+<div class="conditions-card">
+  <div class="card-header">
+    <h3 class="card-title">Air Conditions</h3>
+    <button class="see-more-btn">See More</button>
+  </div>
+  
+  <div class="conditions-grid">
+    <div class="condition-item">
+      <div class="condition-icon">🌡️</div>
+      <div class="condition-info">
+        <div class="condition-label">Real Feel</div>
+        <div class="condition-value">{{ weather.feelsLike }}°</div>
+      </div>
+    </div>
+    
+    <div class="condition-item highlight">
+      <div class="condition-icon">💨</div>
+      <div class="condition-info">
+        <div class="condition-label">Wind</div>
+        <div class="condition-value">{{ weather.windSpeed }} {{ weather.windSpeedUnit }}</div>
+      </div>
+    </div>
+    
+    <div class="condition-item">
+      <div class="condition-icon">💧</div>
+      <div class="condition-info">
+        <div class="condition-label">Humidity</div>
+        <div class="condition-value">{{ weather.humidity }}%</div>
+      </div>
+    </div>
+    
+    <div class="condition-item">
+      <div class="condition-icon">☀️</div>
+      <div class="condition-info">
+        <div class="condition-label">UV Index</div>
+        <div class="condition-value">{{ weather.uvIndex || 'N/A' }}</div>
+      </div>
+    </div>
+  </div>
+</div>

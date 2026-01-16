@@ -1,0 +1,27 @@
+<div class="weather-card">
+  <div class="weather-main">
+    <div class="weather-icon">{{ getWeatherIcon(weather.weatherCode) }}</div>
+    <div class="weather-info">
+      <div class="location">{{ weather.locationName }}</div>
+      <div class="date-time">{{ weather.lastUpdated }}</div>
+    </div>
+  </div>
+  
+  <div class="temperature">{{ weather.temperature }}°</div>
+  <div class="condition">{{ weather.weatherDescription }}</div>
+  
+  <div class="weather-details">
+    <div class="detail-item">
+      <div class="detail-label">Feels Like</div>
+      <div class="detail-value">{{ weather.feelsLike }}°</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Humidity</div>
+      <div class="detail-value">{{ weather.humidity }}%</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Wind</div>
+      <div class="detail-value">{{ weather.windSpeed }} {{ weather.windSpeedUnit }}</div>
+    </div>
+  </div>
+</div>

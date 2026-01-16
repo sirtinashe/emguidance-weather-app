@@ -1,0 +1,206 @@
+
+.daily-card {
+  background: #fff;
+  border-radius: clamp(15px, 3vw, 20px);
+  padding: clamp(10px, 2vw, 16px);
+  height: 100%;
+  max-height: 410px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(4px, 1vh, 8px) 0;
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: 600;
+  color: #333;
+}
+
+.daily-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.5vh, 8px);
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #d0d0d0 transparent;
+}
+
+.daily-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.daily-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.daily-list::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 3px;
+}
+
+.daily-list::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+.daily-list::-webkit-scrollbar-thumb:hover {
+  background: #bbb;
+}
+
+.day-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(8px, 1.5vw, 12px) clamp(10px, 2vw, 14px);
+  background: #f8f8f8;
+  border-radius: clamp(12px, 2.5vw, 15px);
+  transition: all 0.3s;
+}
+
+.day-item:hover {
+  background: #f0f0f0;
+}
+
+.day-item.today {
+  background: #333;
+  color: #fff;
+}
+
+.day-name {
+  font-size: clamp(12px, 2.5vw, 14px);
+  font-weight: 500;
+  min-width: clamp(60px, 12vw, 80px);
+}
+
+.day-item.today .day-name {
+  color: #fff;
+}
+
+.day-icon {
+  font-size: clamp(20px, 4vw, 28px);
+}
+
+.day-condition {
+  flex: 1;
+  font-size: clamp(11px, 2vw, 13px);
+  color: #666;
+  text-align: center;
+}
+
+.day-item.today .day-condition {
+  color: #aaa;
+}
+
+.day-temps {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.temp-high {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.day-item.today .temp-high {
+  color: #fff;
+}
+
+.temp-low {
+  font-size: 14px;
+  color: #999;
+}
+
+.day-item.today .temp-low {
+  color: #aaa;
+}
+
+/* Onboarding Card Style (alternative) */
+.onboarding-card {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #333;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 20px;
+}
+
+.onboarding-card h3 {
+  margin-bottom: 10px;
+}
+
+.progress-value {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .daily-card {
+    padding: 10px;
+  }
+  
+  .card-header {
+    margin-bottom: 12px;
+  }
+  
+  .card-title {
+    font-size: 16px;
+  }
+  
+  .daily-list {
+    max-height: 300px;
+    gap: 6px;
+  }
+  
+  .day-item {
+    padding: 8px 12px;
+  }
+  
+  .day-name {
+    font-size: 13px;
+    min-width: 50px;
+  }
+  
+  .temp-range {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .daily-card {
+    padding: 8px;
+  }
+  
+  .card-title {
+    font-size: 15px;
+  }
+  
+  .day-item {
+    padding: 6px 10px;
+  }
+  
+  .day-name {
+    font-size: 12px;
+    min-width: 45px;
+  }
+  
+  .temp-range {
+    font-size: 12px;
+  }
+  
+  .daily-list {
+    max-height: 250px;
+  }
+}

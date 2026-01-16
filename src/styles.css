@@ -1,0 +1,19 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #F8F8F8 0%, #F0F0F0 50%, #F5F5F5 100%);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+

@@ -1,0 +1,26 @@
+<div class="onboarding-card">
+  <h3>7-Day Outlook</h3>
+  <div class="progress-value">{{ forecasts.length }} Days</div>
+  <p style="font-size: 13px;">Extended weather forecast</p>
+</div>
+
+<div class="daily-card">
+  <div class="card-header">
+    <h3 class="card-title">Weekly Forecast</h3>
+  </div>
+  
+  <div class="daily-list">
+    <div 
+      class="day-item" 
+      *ngFor="let day of forecasts; let i = index"
+      [class.today]="i === 0">
+      <div class="day-name">{{ day.day }}</div>
+      <div class="day-icon">{{ getWeatherIcon(day.weatherCode) }}</div>
+      <div class="day-condition">{{ day.weatherDescription }}</div>
+      <div class="day-temps">
+        <span class="temp-high">{{ day.maxTemp }}°</span>
+        <span class="temp-low">{{ day.minTemp }}°</span>
+      </div>
+    </div>
+  </div>
+</div>

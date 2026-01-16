@@ -1,0 +1,141 @@
+.weather-card {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  border-radius: clamp(15px, 3vw, 20px);
+  padding: clamp(15px, 3vw, 25px);
+  color: #333;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  max-height: 550px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.weather-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 3vw, 20px);
+  margin-bottom: clamp(15px, 3vh, 25px);
+}
+
+.weather-icon {
+  font-size: clamp(40px, 8vw, 64px);
+  line-height: 1;
+}
+
+.weather-info {
+  flex: 1;
+}
+
+.location {
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 600;
+  margin-bottom: clamp(3px, 0.5vh, 5px);
+}
+
+.date-time {
+  font-size: clamp(11px, 2vw, 13px);
+  opacity: 0.8;
+}
+
+.temperature {
+  font-size: clamp(48px, 10vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: clamp(8px, 1.5vh, 12px);
+}
+
+.condition {
+  font-size: clamp(14px, 3vw, 18px);
+  font-weight: 500;
+  margin-bottom: clamp(5px, 1vh, 8px);
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 2vw, 15px);
+  margin-top: clamp(10px, 2vh, 20px);
+  padding-top: clamp(10px, 2vh, 20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.detail-item {
+  text-align: center;
+}
+
+.detail-label {
+  font-size: clamp(10px, 2vw, 12px);
+  opacity: 0.7;
+  margin-bottom: clamp(3px, 0.5vh, 5px);
+}
+
+.detail-value {
+  font-size: clamp(13px, 2.5vw, 16px);
+  font-weight: 600;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .weather-card {
+    padding: clamp(18px, 4vw, 24px);
+  }
+  
+  .weather-main {
+    margin-bottom: clamp(18px, 3vh, 24px);
+    gap: clamp(15px, 3vw, 18px);
+  }
+  
+  .weather-details {
+    margin-top: clamp(15px, 3vh, 20px);
+    padding-top: clamp(15px, 3vh, 20px);
+    gap: clamp(10px, 2vw, 15px);
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-card {
+    padding: clamp(15px, 3.5vw, 20px);
+  }
+  
+  .weather-main {
+    gap: clamp(12px, 2.5vw, 15px);
+    margin-bottom: clamp(15px, 2.5vh, 20px);
+  }
+  
+  .weather-icon {
+    font-size: clamp(36px, 7vw, 48px);
+  }
+  
+  .location {
+    font-size: clamp(16px, 3.5vw, 18px);
+    margin-bottom: clamp(4px, 0.8vh, 6px);
+  }
+  
+  .date-time {
+    font-size: clamp(10px, 2vw, 12px);
+    margin-bottom: clamp(6px, 1.2vh, 8px);
+  }
+  
+  .temperature {
+    margin-bottom: clamp(8px, 1.5vh, 10px);
+  }
+  
+  .weather-details {
+    margin-top: clamp(12px, 2.5vh, 18px);
+    padding-top: clamp(12px, 2.5vh, 18px);
+  }
+}

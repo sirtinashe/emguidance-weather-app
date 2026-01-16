@@ -1,0 +1,26 @@
+<nav class="sidebar">
+  <!-- Logo Section -->
+  <div class="logo-container">
+    <div class="logo-box">
+      <span class="logo-icon">💨</span>
+    </div>
+  </div>
+
+  <!-- Navigation Items -->
+  <div class="nav-items">
+    <div 
+      *ngFor="let item of navItems"
+      class="nav-item"
+      [class.active]="activeItem === item.id"
+      (click)="setActive(item.id)">
+      <!-- Active indicator bar -->
+      <div class="active-bar" *ngIf="activeItem === item.id"></div>
+      
+      <!-- Item content -->
+      <div class="nav-item-content">
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ item.label }}</span>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,68 @@
+<div class="dashboard">
+  <div class="dashboard-content">
+    <!-- Top Section: Title and Search on same level -->
+    <div class="top-bar">
+      <div class="welcome-section">
+        <h1>EmGuidance Weather Pro</h1>
+        <div class="tab-buttons">
+          <button class="tab-btn" [class.active]="activeCity === 'Current'" (click)="onCityClick('Current')">{{ currentLocationName }}</button>
+          <button class="tab-btn" [class.active]="activeCity === 'Pretoria'" (click)="onCityClick('Pretoria')">Pretoria</button>
+          <button class="tab-btn" [class.active]="activeCity === 'Harare'" (click)="onCityClick('Harare')">Harare</button>
+          <button class="tab-btn" [class.active]="activeCity === 'Cape Town'" (click)="onCityClick('Cape Town')">Cape Town</button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <app-weather-search (search)="onSearch($event)" (stopSearch)="onStopSearch()" [isLoading]="isLoading"></app-weather-search>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-container" *ngIf="isLoading && !currentWeather">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message" *ngIf="errorMessage && !isLoading">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Welcome Message (No Data) -->
+    <div class="welcome-message" *ngIf="!currentWeather && !isLoading && !errorMessage">
+      <div class="welcome-icon">🌤️</div>
+      <h2>Welcome to EmGuidance Weather Pro</h2>
+      <p>Search for any city to get current weather conditions and forecasts</p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="main-content" *ngIf="currentWeather">
+      <!-- Current Weather Card -->
+      <app-weather-display [weather]="currentWeather"></app-weather-display>
+      
+      <!-- Middle Column: Hourly + Air Conditions -->
+      <div class="middle-column">
+        <!-- Hourly Forecast -->
+        <app-hourly-forecast 
+          *ngIf="hourlyForecast.length > 0" 
+          [forecasts]="hourlyForecast">
+        </app-hourly-forecast>
+        
+        <!-- Air Conditions -->
+        <app-air-conditions [weather]="currentWeather"></app-air-conditions>
+      </div>
+      
+      <!-- 7-Day Forecast -->
+      <app-daily-forecast 
+        *ngIf="dailyForecast.length > 0" 
+        [forecasts]="dailyForecast">
+      </app-daily-forecast>
+    </div>
+  </div>
+</div>
